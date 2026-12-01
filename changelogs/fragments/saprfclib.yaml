@@ -1,0 +1,7 @@
+major_changes:
+  - The RFC-based modules ``sap_company``, ``sap_snote``, ``sap_task_list_execute`` and ``sap_user`` now use the ``saprfclib`` Python library (>= 0.2.0) instead of the deprecated ``pyrfc`` library; the ``SAP NW RFC SDK`` is no longer required on the managed node.
+  - New generic RFC module ``sap_saprfclib`` based on ``saprfclib``.
+minor_changes:
+  - New legacy module variants ``sap_company_pyrfc``, ``sap_snote_pyrfc``, ``sap_task_list_execute_pyrfc`` and ``sap_user_pyrfc`` based on ``pyrfc``, for compatibility with existing playbooks.
+deprecated_features:
+  - The ``sap_pyrfc`` module and the ``*_pyrfc`` legacy variants are deprecated in favor of the saprfclib-based modules (``sap_saprfclib``, ``sap_company``, ``sap_snote``, ``sap_task_list_execute``, ``sap_user``) and will be removed in version 4.0.0.

@@ -26,25 +26,28 @@ It was originally migrated from repository `ansible-collections/community.sap`.
 - Red Hat Enterprise Linux for SAP Solutions: 8.x, 9.x, 10.x
 - SUSE Linux Enterprise Server for SAP applications: 15 SP5, 15 SP6, 15 SP7, 16
 
-### Important: PyRFC dependency is deprecated
+### Important: migration from PyRFC to saprfclib
 
 **SAP has discontinued development on `PyRFC` in 2024.**<br>
 You can find more details in the [announcement](https://github.com/SAP-archive/PyRFC/issues/372) or in [deprecation notice](https://github.com/SAP-archive/PyRFC?tab=readme-ov-file#deprecation-notice).<br>
 
-The `PyRFC` library is a critical dependency for several modules in this collection, as it is a Python wrapper for the `SAP NW RFC SDK` libraries.<br>
-While both `PyRFC` and the `SAP NW RFC SDK` are still available for installation and download at this time, their deprecation means they could be removed without notice.<br>
+The RFC-based modules in this collection now use [`saprfclib`](https://github.com/randomstr1ng/saprfclib), a pure-Python SAP RFC client, instead of `PyRFC`.<br>
+Install `saprfclib` on the managed node; `PyRFC` and the `SAP NW RFC SDK` it wraps are then no longer needed.<br>
 
-We will continue to support the modules that depend on `PyRFC` for as long as both the `PyRFC` library and the `SAP NW RFC SDK` remain available.<br>
-However, the moment either of them becomes unavailable, we will be forced to cease support for these modules, as they will no longer be functional.<br>
-
-We are investigating potential alternatives, but there is no clear path forward at this time. Users should be aware of this risk when using the affected modules.<br>
-
-Python Library `pyrfc >= 2.4.0` is required for modules:
+Python Library `saprfclib >= 0.2.0` is required for modules:
 
 - `sap_company`
 - `sap_snote`
 - `sap_task_list_execute`
 - `sap_user`
+- `sap_saprfclib`
+
+For compatibility, deprecated legacy variants based on `pyrfc >= 2.4.0` are still provided and will be removed in version 4.0.0:
+
+- `sap_company_pyrfc`
+- `sap_snote_pyrfc`
+- `sap_task_list_execute_pyrfc`
+- `sap_user_pyrfc`
 - `sap_pyrfc`
 
 
@@ -83,7 +86,12 @@ The following Ansible Modules are included in this collection.
 - [sap_user](https://docs.ansible.com/ansible/latest/collections/community/sap_libs/sap_user_module.html)
 - [sap_system_facts](https://docs.ansible.com/ansible/latest/collections/community/sap_libs/sap_system_facts_module.html)
 - [sap_control_exec](https://docs.ansible.com/ansible/latest/collections/community/sap_libs/sap_control_exec_module.html)
-- [sap_pyrfc](https://docs.ansible.com/ansible/latest/collections/community/sap_libs/sap_pyrfc_module.html)
+- [sap_saprfclib](https://docs.ansible.com/ansible/latest/collections/community/sap_libs/sap_saprfclib_module.html)
+- [sap_pyrfc](https://docs.ansible.com/ansible/latest/collections/community/sap_libs/sap_pyrfc_module.html) (deprecated legacy variant)
+- [sap_company_pyrfc](https://docs.ansible.com/ansible/latest/collections/community/sap_libs/sap_company_pyrfc_module.html) (deprecated legacy variant)
+- [sap_snote_pyrfc](https://docs.ansible.com/ansible/latest/collections/community/sap_libs/sap_snote_pyrfc_module.html) (deprecated legacy variant)
+- [sap_task_list_execute_pyrfc](https://docs.ansible.com/ansible/latest/collections/community/sap_libs/sap_task_list_execute_pyrfc_module.html) (deprecated legacy variant)
+- [sap_user_pyrfc](https://docs.ansible.com/ansible/latest/collections/community/sap_libs/sap_user_pyrfc_module.html) (deprecated legacy variant)
 
 ## Testing
 This Ansible Collection was tested across different versions of Ansible and Python.<br>
