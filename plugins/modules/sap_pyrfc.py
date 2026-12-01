@@ -27,6 +27,10 @@ module: sap_pyrfc
 short_description: Ansible Module for use of SAP PyRFC to execute SAP RFCs (Remote Function Calls) to SAP remote-enabled function modules
 
 version_added: "1.2.0"
+deprecated:
+  removed_in: "4.0.0"
+  why: The C(pyrfc) library is deprecated by SAP and will not be available in the future.
+  alternative: Use M(community.sap_libs.sap_saprfclib) instead.
 
 description:
     - This module will executes rfc calls on a sap system.

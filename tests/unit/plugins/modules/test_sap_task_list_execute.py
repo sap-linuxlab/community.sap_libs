@@ -24,8 +24,7 @@ import sys
 from unittest.mock import patch, MagicMock
 from ansible_collections.community.sap_libs.tests.unit.plugins.modules.utils import AnsibleExitJson, AnsibleFailJson, ModuleTestCase, set_module_args
 
-sys.modules['pyrfc'] = MagicMock()
-sys.modules['pyrfc.Connection'] = MagicMock()
+sys.modules['saprfclib'] = MagicMock()
 sys.modules['xmltodict'] = MagicMock()
 sys.modules['xmltodict.parse'] = MagicMock()
 
@@ -60,7 +59,7 @@ class TestSAPRfcModule(ModuleTestCase):
             "task_to_execute": "SAP_BASIS_SSL_CHECK"
         }
 
-        with patch.object(self.module, 'Connection') as conn:
+        with patch.object(self.module.saprfclib, 'connect') as conn:
             conn.return_value = ''
             with self.assertRaises(AnsibleFailJson) as result:
                 with set_module_args(args):

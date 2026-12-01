@@ -29,7 +29,7 @@ short_description: This module will upload and (de)implements C(SNOTES) in a SAP
 version_added: "1.0.0"
 
 description:
-    - The C(sap_snote) module depends on C(pyrfc) Python library (version 2.4.0 and upwards).
+    - The C(sap_snote) module depends on C(saprfclib) Python library (version 0.2.0 and upwards).
         Depending on distribution you are using, you may need to install additional packages to
         have these available.
     - This module will use the Function Group C(SCWB_API).
@@ -88,7 +88,7 @@ options:
         type: str
 
 requirements:
-    - pyrfc >= 2.4.0
+    - saprfclib >= 0.2.0
 
 author:
     - Rainer Leber (@rainerleber)
@@ -148,17 +148,17 @@ from ansible.module_utils.basic import AnsibleModule, missing_required_lib
 from os import path as os_path
 import traceback
 try:
-    from pyrfc import Connection
+    import saprfclib
 except ImportError:
-    HAS_PYRFC_LIBRARY = False
-    ANOTHER_LIBRARY_IMPORT_ERROR = traceback.format_exc()
+    HAS_SAPRFCLIB_LIBRARY = False
+    SAPRFCLIB_LIBRARY_IMPORT_ERROR = traceback.format_exc()
 else:
-    ANOTHER_LIBRARY_IMPORT_ERROR = None
-    HAS_PYRFC_LIBRARY = True
+    SAPRFCLIB_LIBRARY_IMPORT_ERROR = None
+    HAS_SAPRFCLIB_LIBRARY = True
 
 
 def call_rfc_method(connection, method_name, kwargs):
-    # PyRFC call function
+    # saprfclib call function
     return connection.call(method_name, **kwargs)
 
 
@@ -201,18 +201,18 @@ def run_module():
     path = params['snote_path']
     snote = params['snote']
 
-    if not HAS_PYRFC_LIBRARY:
+    if not HAS_SAPRFCLIB_LIBRARY:
         module.fail_json(
-            msg=missing_required_lib('pyrfc'),
-            exception=ANOTHER_LIBRARY_IMPORT_ERROR)
+            msg=missing_required_lib('saprfclib'),
+            exception=SAPRFCLIB_LIBRARY_IMPORT_ERROR)
 
     if conn_username == "DDIC" or conn_username == "SAP*":
         result['msg'] = 'User C(DDIC) or C(SAP*) not allowed for this operation.'
         module.fail_json(**result)
 
-    # basic RFC connection with pyrfc
+    # basic RFC connection with saprfclib
     try:
-        conn = Connection(user=conn_username, passwd=conn_password, ashost=host, sysnr=sysnr, client=client)
+        conn = saprfclib.connect(user=conn_username, passwd=conn_password, ashost=host, sysnr=sysnr, client=client)
     except Exception as err:
         result['error'] = str(err)
         result['msg'] = 'Something went wrong connecting to the SAP system.'

@@ -26,14 +26,14 @@ module: sap_task_list_execute
 short_description: Perform SAP Task list execution
 version_added: "0.1.0"
 description:
-  - The M(community.sap_libs.sap_task_list_execute) module depends on C(pyrfc) Python library (version 2.4.0 and upwards).
+  - The M(community.sap_libs.sap_task_list_execute) module depends on C(saprfclib) Python library (version 0.2.0 and upwards).
     Depending on distribution you are using, you may need to install additional packages to
     have these available.
   - Tasks in the task list which requires manual activities will be confirmed automatically.
   - This module will use the RFC package C(STC_TM_API).
 
 requirements:
-  - pyrfc >= 2.4.0
+  - saprfclib >= 0.2.0
   - xmltodict
 
 options:
@@ -194,13 +194,13 @@ out:
 from ansible.module_utils.basic import AnsibleModule, missing_required_lib
 import traceback
 try:
-    from pyrfc import Connection
+    import saprfclib
 except ImportError:
-    HAS_PYRFC_LIBRARY = False
-    PYRFC_LIBRARY_IMPORT_ERROR = traceback.format_exc()
+    HAS_SAPRFCLIB_LIBRARY = False
+    SAPRFCLIB_LIBRARY_IMPORT_ERROR = traceback.format_exc()
 else:
-    PYRFC_LIBRARY_IMPORT_ERROR = None
-    HAS_PYRFC_LIBRARY = True
+    SAPRFCLIB_LIBRARY_IMPORT_ERROR = None
+    HAS_SAPRFCLIB_LIBRARY = True
 try:
     import xmltodict
 except ImportError:
@@ -212,7 +212,7 @@ else:
 
 
 def call_rfc_method(connection, method_name, kwargs):
-    # PyRFC call function
+    # saprfclib call function
     return connection.call(method_name, **kwargs)
 
 
@@ -275,19 +275,19 @@ def run_module():
     task_settings = params['task_settings']
     task_skip = params['task_skip']
 
-    if not HAS_PYRFC_LIBRARY:
+    if not HAS_SAPRFCLIB_LIBRARY:
         module.fail_json(
-            msg=missing_required_lib('pyrfc'),
-            exception=PYRFC_LIBRARY_IMPORT_ERROR)
+            msg=missing_required_lib('saprfclib'),
+            exception=SAPRFCLIB_LIBRARY_IMPORT_ERROR)
 
     if not HAS_XMLTODICT_LIBRARY:
         module.fail_json(
             msg=missing_required_lib('xmltodict'),
             exception=XMLTODICT_LIBRARY_IMPORT_ERROR)
 
-    # basic RFC connection with pyrfc
+    # basic RFC connection with saprfclib
     try:
-        conn = Connection(user=username, passwd=password, ashost=host, sysnr=sysnr, client=client)
+        conn = saprfclib.connect(user=username, passwd=password, ashost=host, sysnr=sysnr, client=client)
     except Exception as err:
         result['error'] = str(err)
         result['msg'] = 'Something went wrong connecting to the SAP system.'

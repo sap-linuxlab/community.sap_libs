@@ -24,8 +24,7 @@ import sys
 from unittest.mock import patch, MagicMock, Mock
 from ansible_collections.community.sap_libs.tests.unit.plugins.modules.utils import AnsibleExitJson, AnsibleFailJson, ModuleTestCase, set_module_args
 
-sys.modules['pyrfc'] = MagicMock()
-sys.modules['pyrfc.Connection'] = MagicMock()
+sys.modules['saprfclib'] = MagicMock()
 
 from ansible_collections.community.sap_libs.plugins.modules import sap_snote
 
@@ -58,8 +57,8 @@ class TestSAPRfcModule(ModuleTestCase):
             "snote_path": "/user/sap/trans/temp/000123456.txt"
         }
         with self.assertRaises(AnsibleFailJson) as result:
-            self.module.HAS_PYRFC_LIBRARY = False
-            self.module.ANOTHER_LIBRARY_IMPORT_ERROR = 'Module not found'
+            self.module.HAS_SAPRFCLIB_LIBRARY = False
+            self.module.SAPRFCLIB_LIBRARY_IMPORT_ERROR = 'Module not found'
             with set_module_args(args):
                 self.module.main()
         self.assertEqual(result.exception.args[0]['exception'], 'Module not found')
@@ -74,7 +73,7 @@ class TestSAPRfcModule(ModuleTestCase):
             "snote_path": "/user/sap/trans/temp/000123456.txt"
         }
         with self.assertRaises(AnsibleFailJson) as result:
-            self.module.Connection.side_effect = Mock(side_effect=Exception('Test'))
+            self.module.saprfclib.connect.side_effect = Mock(side_effect=Exception('Test'))
             with set_module_args(args):
                 self.module.main()
         self.assertEqual(result.exception.args[0]['msg'], 'Something went wrong connecting to the SAP system.')
